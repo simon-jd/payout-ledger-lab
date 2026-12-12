@@ -40,3 +40,16 @@ class EvidenceTest(unittest.TestCase):
                     with self.assertRaises(ValueError):
                         audit.reconcile(root)
                     file.write_text(data[table])
+
+
+class OutcomeTest(unittest.TestCase):
+    def test_duplicate_and_wrong_negative(self):
+        from outcomes import totals
+        rows = [{"id": "1", "elapsed_s": "1", "scenario": "lost_reply",
+                 "state": "PAID", "settlements": "2"},
+                {"id": "2", "elapsed_s": "7", "scenario": "late_processing",
+                 "state": "NOT_PAID", "settlements": "1"}]
+        result = totals(rows)
+        self.assertEqual(result["duplicates"], 1)
+        self.assertEqual(result["mismatches"], ["1", "2"])
+        self.assertEqual(result["resolution_s"], {"p50": 1, "p95": 7, "p99": 7})

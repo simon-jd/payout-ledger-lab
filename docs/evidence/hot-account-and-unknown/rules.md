@@ -30,3 +30,19 @@ Compare each skewed candidate with H0 within the same block. Report total and ho
 Claim improvement **at a given rate** only when both orders pass all of the following. Total and hot on-time throughput each increase, ordinary p99 is finite and at most 110% of H0 (a finite value beats infinity), and total timeout fraction does not rise. Require complete reconciled blocks and no SQL/client errors for a positive claim. Report mixed outcomes or a missing baseline gap as such. This is a two-repeat local comparison without a significance claim.
 
 Keep each attempt including failures. A failed arm, missing data, audit error or incomplete block prevents a decision for that block. Discard timing from interrupted or overlapping host windows and repeat the full block under a new attempt number. Retain the interruption reason. Never select the best attempt.
+
+## UNKNOWN lifecycle
+
+Use a deterministic virtual clock in integer seconds. No real payment API is involved. Each of 500 distinct intents is submitted once at time zero, enters UNKNOWN after an unusable response and has its own simulated provider instance. Query by the same key after waits of 1, 2, 4, 8, 16, … seconds. If the next lookup would reach or cross the known expiry, stop at expiry and enqueue for manual review with the last status (or no lookup). Never resubmit. A definitive confirmation closes as PAID and an authoritative rejection as NOT_PAID. Pending, missing and unavailable replies are inconclusive.
+
+| Scenario | Count | Simulated behavior (index 0–99 per scenario) |
+|---|---:|---|
+| lost_reply | 100 | Settled immediately, reply lost |
+| not_processed | 100 | No payout. Queries see absence until the provider irrevocably closes admission at 10 s |
+| late_processing | 100 | Pending until settlement at 2 + (index mod 29) seconds |
+| unstable_query | 100 | Settled immediately. First 1 + (index mod 6) lookups unavailable |
+| key_expiry | 100 | Settled immediately. Key expires at 1 s, before a valid lookup is possible |
+
+The key lifetime is 60 s except in the short-key group. The provider can pay twice if re-submitted after expiry. Count its actual scheduled settlements through 60 s per intent independently from resolver state, including manual cases. A duplicate is any settlement beyond the first for that intent. Require zero duplicates, no disagreement with definitive outcomes, correct settlement presence per scenario, and one final disposition per input. Retain failed outcomes.
+
+Report elapsed virtual seconds from UNKNOWN to a definitive outcome or manual handoff, histogram and nearest-rank p50/p95/p99, automatic fraction (PAID plus NOT_PAID over all inputs), manual count by reason, and duplicates per scenario and overall. Manual handoff does not assert whether a payout occurred. The distribution describes these scripted cases only. It excludes any subsequent human processing.
