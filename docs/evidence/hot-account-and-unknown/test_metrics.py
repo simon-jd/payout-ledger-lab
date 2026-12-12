@@ -53,3 +53,28 @@ class OutcomeTest(unittest.TestCase):
         self.assertEqual(result["duplicates"], 1)
         self.assertEqual(result["mismatches"], ["1", "2"])
         self.assertEqual(result["resolution_s"], {"p50": 1, "p95": 7, "p99": 7})
+
+
+class HandoffTest(unittest.TestCase):
+    def test_manual_queue(self):
+        import io
+        from outcomes import enqueue
+        q = io.StringIO()
+        rows = [{"id": "2", "elapsed_s": "60", "state": "MANUAL", "key": "slow"},
+                {"id": "1", "elapsed_s": "1", "state": "MANUAL", "key": "short"},
+                {"id": "3", "elapsed_s": "1", "state": "PAID", "key": "done"}]
+        enqueue(rows, q)
+        self.assertEqual([r.split(",")[1] for r in q.getvalue().splitlines()[1:]], ["short", "slow"])
+
+    def test_unbounded_tail_and_no_gap(self):
+        from compare import difference
+
+        def arm(rate, hot, tail):
+            return {"all": {"on_time_per_s": rate, "timeout_fraction": 0},
+                    "hot": {"on_time_per_s": hot}, "ordinary": {"p99_ms": tail}}
+
+        uniform, base = arm(9, 0, 1), arm(9, 2, None)
+        result = difference(uniform, base, arm(10, 3, 1))
+        self.assertIsNone(result["recovered_fraction"])
+        self.assertTrue(result["meets_thresholds"])
+        self.assertFalse(difference(uniform, base, arm(10, 3, None))["meets_thresholds"])

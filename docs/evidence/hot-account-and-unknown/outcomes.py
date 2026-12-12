@@ -43,9 +43,22 @@ def report(rows):
     return groups
 
 
+def enqueue(rows, destination):
+    # Exclude simulator ground truth from the work queue.
+    fields = ["id", "key", "ttl_s", "elapsed_s", "reason", "queries"]
+    writer = csv.DictWriter(destination, fieldnames=fields, extrasaction="ignore")
+    writer.writeheader()
+    for row in sorted(rows, key=lambda r: (int(r["elapsed_s"]), int(r["id"]))):
+        if row["state"] == "MANUAL":
+            writer.writerow(row)
+
+
 if __name__ == "__main__":
     with open(sys.argv[1], newline="") as data:
-        result = report(list(csv.DictReader(data)))
+        rows = list(csv.DictReader(data))
+    result = report(rows)
+    with open(sys.argv[2], "x", newline="") as queue:
+        enqueue(rows, queue)
     print(json.dumps(result, indent=2))
     if result["all"]["duplicates"] or result["all"]["mismatches"]:
         sys.exit("settlement check failed")

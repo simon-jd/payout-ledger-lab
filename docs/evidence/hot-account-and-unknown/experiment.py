@@ -117,13 +117,16 @@ def terminate(signum, frame):
 if __name__ == "__main__":
     signal.signal(signal.SIGTERM, terminate)
     parser = argparse.ArgumentParser()
-    parser.add_argument("action", choices=["smoke", "unit", "audit"])
+    parser.add_argument("action", choices=["test", "smoke", "unit", "audit"])
     parser.add_argument("root", type=Path)
     parser.add_argument("name", nargs="?", choices=BLOCKS)
     parser.add_argument("--attempt", type=int, default=1)
     args = parser.parse_args()
     data = args.root.resolve()
-    if args.action == "smoke":
+    if args.action == "test":
+        with database(data, os.environ["OP_DEV_CPUS_NOW"], True) as dsn:
+            execute("go", "test", "./...", env={**os.environ, "LEDGER_TEST_DSN": dsn})
+    elif args.action == "smoke":
         smoke(data)
     elif not args.name:
         parser.error("block name required")
