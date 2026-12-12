@@ -58,3 +58,20 @@ Use fresh filenames. Elapsed time is simulated. Each output row includes the loo
 "$LITE" "$DATA/resolve" > "$DATA/intents.csv"
 "$LITE" python3 -B "$E/outcomes.py" "$DATA/intents.csv" "$DATA/manual.csv" > "$DATA/outcomes.json"
 ```
+
+### Recorded UNKNOWN run
+
+On 2026-12-12, revision `74e30b129cd1c5110e7c962a83f58807754cfe47` ran on Linux 7.0.0-48-generic (x86-64, efficiency CPUs 24–31) with Go 1.26.10 and Python 3.14.4. The [500 intent traces](unknown/intents.csv) include simulated settlements through second 60. The [manual queue](unknown/manual.csv) contains only information available at handoff, with line endings normalized to LF. The [summary](unknown/outcomes.json) includes the elapsed-time histograms and consistency checks.
+
+The resolver closed 368 of 500 cases automatically (73.6%). Percentiles include time to manual handoff and exclude subsequent human work. All times are virtual seconds.
+
+| Scenario | PAID | NOT_PAID | Manual | Automatic | p50 / p95 / p99 (s) | Duplicate payouts |
+|---|---:|---:|---:|---:|---:|---:|
+| Lost reply | 100 | 0 | 0 | 100% | 1 / 1 / 1 | 0 |
+| Never processed | 0 | 100 | 0 | 100% | 15 / 15 / 15 | 0 |
+| Late processing | 100 | 0 | 0 | 100% | 15 / 31 / 31 | 0 |
+| Unstable lookup | 68 | 0 | 32 | 68% | 15 / 60 / 60 | 0 |
+| Short key lifetime | 0 | 0 | 100 | 0% | 1 / 1 / 1 | 0 |
+| **All** | **268** | **100** | **132** | **73.6%** | **7 / 60 / 60** | **0** |
+
+Of the 132 handoffs, 100 keys expired at the first scheduled lookup. Another 32 expired after five unavailable replies. All 132 had already settled in the simulator. Treating expiry as a failed payout would have misclassified every one of them. The resolver never resubmitted. All 368 definitive outcomes agreed with the provider's settlement records. The rates depend on the five equally sized scripted groups.

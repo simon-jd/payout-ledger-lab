@@ -1,0 +1,129 @@
+{
+  "lost_reply": {
+    "n": 100,
+    "resolution_s": {
+      "p50": 1,
+      "p95": 1,
+      "p99": 1
+    },
+    "elapsed_histogram_s": {
+      "1": 100
+    },
+    "paid": 100,
+    "unpaid": 0,
+    "manual": 0,
+    "automatic_fraction": 1.0,
+    "manual_reasons": {},
+    "duplicates": 0,
+    "mismatches": []
+  },
+  "not_processed": {
+    "n": 100,
+    "resolution_s": {
+      "p50": 15,
+      "p95": 15,
+      "p99": 15
+    },
+    "elapsed_histogram_s": {
+      "15": 100
+    },
+    "paid": 0,
+    "unpaid": 100,
+    "manual": 0,
+    "automatic_fraction": 1.0,
+    "manual_reasons": {},
+    "duplicates": 0,
+    "mismatches": []
+  },
+  "late_processing": {
+    "n": 100,
+    "resolution_s": {
+      "p50": 15,
+      "p95": 31,
+      "p99": 31
+    },
+    "elapsed_histogram_s": {
+      "3": 8,
+      "7": 16,
+      "15": 31,
+      "31": 45
+    },
+    "paid": 100,
+    "unpaid": 0,
+    "manual": 0,
+    "automatic_fraction": 1.0,
+    "manual_reasons": {},
+    "duplicates": 0,
+    "mismatches": []
+  },
+  "unstable_query": {
+    "n": 100,
+    "resolution_s": {
+      "p50": 15,
+      "p95": 60,
+      "p99": 60
+    },
+    "elapsed_histogram_s": {
+      "3": 17,
+      "7": 17,
+      "15": 17,
+      "31": 17,
+      "60": 32
+    },
+    "paid": 68,
+    "unpaid": 0,
+    "manual": 32,
+    "automatic_fraction": 0.68,
+    "manual_reasons": {
+      "ttl_after_unavailable": 32
+    },
+    "duplicates": 0,
+    "mismatches": []
+  },
+  "key_expiry": {
+    "n": 100,
+    "resolution_s": {
+      "p50": 1,
+      "p95": 1,
+      "p99": 1
+    },
+    "elapsed_histogram_s": {
+      "1": 100
+    },
+    "paid": 0,
+    "unpaid": 0,
+    "manual": 100,
+    "automatic_fraction": 0.0,
+    "manual_reasons": {
+      "ttl_before_lookup": 100
+    },
+    "duplicates": 0,
+    "mismatches": []
+  },
+  "all": {
+    "n": 500,
+    "resolution_s": {
+      "p50": 7,
+      "p95": 60,
+      "p99": 60
+    },
+    "elapsed_histogram_s": {
+      "1": 200,
+      "3": 25,
+      "7": 33,
+      "15": 148,
+      "31": 62,
+      "60": 32
+    },
+    "paid": 268,
+    "unpaid": 100,
+    "manual": 132,
+    "automatic_fraction": 0.736,
+    "manual_reasons": {
+      "ttl_after_unavailable": 32,
+      "ttl_before_lookup": 100
+    },
+    "duplicates": 0,
+    "mismatches": []
+  }
+}
