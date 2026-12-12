@@ -10,7 +10,11 @@ See the [workloads and decision rules](docs/evidence/hot-account-and-unknown/rul
 
 ## Findings
 
-Read the [one-page conclusions](docs/evidence/hot-account-and-unknown/conclusions.md). The hot-account comparison is pending measurement. In the [five simulated payout scenarios](docs/evidence/hot-account-and-unknown/README.md#recorded-unknown-run), 368 of 500 UNKNOWN cases closed automatically and 132 went to review. All 132 had settled. The resolver issued no second submission. The fixed scenario mix limits how far the result generalizes.
+With **20% of transfers going to one payee**, a single writer batching hot credits kept all 4,000 transfers/s under 250 ms in both runs. Ordinary p99 was 18.65 and 38.65 ms. Deferred credits recovered 99.43% of the throughput gap on average, but ordinary p99 reached 253.21 ms in one run. At 12,000 offers/s, even the uniform control had too many uncommitted transfers for a finite ordinary p99. Neither change passed.
+
+Of **500 simulated UNKNOWN payouts**, 368 closed automatically. All 132 sent to review at key expiry had already settled. The resolver never resubmitted and the provider recorded zero duplicates.
+
+See the [conclusions and limits](docs/evidence/hot-account-and-unknown/conclusions.md), [transfer results](docs/evidence/hot-account-and-unknown/README.md#recorded-transfer-runs) and [payout outcomes](docs/evidence/hot-account-and-unknown/README.md#recorded-unknown-run). The transfer results cover two orders on one host with an inbound-only hot account. The payout scenarios have equal weight.
 
 ## Unit tests
 
