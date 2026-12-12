@@ -49,7 +49,10 @@ def database(root, cpus, dev):
 
 
 def export(dsn, target):
-    for table in ("accounts", "entries", "transfers", "outbox"):
+    for table in ("accounts", "balances", "entries", "transfers", "outbox"):
+        query = "SELECT * FROM " + table
+        if table == "entries":
+            query = "SELECT request_id, account_id, delta, pending::integer FROM entries"
         with (target / (table + ".csv")).open("xb") as output:
             execute("psql", "-Xq", "-v", "ON_ERROR_STOP=1", "-d", dsn,
-                    "-c", f"COPY {table} TO STDOUT (FORMAT csv)", stdout=output)
+                    "-c", f"COPY ({query}) TO STDOUT (FORMAT csv)", stdout=output)

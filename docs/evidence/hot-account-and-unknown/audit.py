@@ -42,14 +42,23 @@ def reconcile(directory):
     for key, (src, dst, amount) in receipts.items():
         legs[key, src] = -amount
         legs[key, dst] = amount
-    for key, account, delta in rows(directory, "entries"):
+    snapshots = balances.copy()
+    pending_count = 0
+    for key, account, delta, pending in rows(directory, "entries"):
+        require(pending == 0 or (pending == 1 and account == 1 and delta > 0), f"invalid pending leg {key}")
+        pending_count += pending
+        if not pending:
+            snapshots[account] += delta
         require(legs.pop((key, account), None) == delta, f"wrong ledger leg {key}/{account}")
         balances[account] += delta
     require(not legs, f"missing {len(legs)} ledger legs")
     for account, balance in rows(directory, "accounts"):
+        require(snapshots.pop(account, None) == balance and balance >= 0, f"snapshot mismatch {account}")
+    require(not snapshots, f"missing {len(snapshots)} snapshots")
+    for account, balance in rows(directory, "balances"):
         require(balances.pop(account, None) == balance and balance >= 0, f"balance mismatch {account}")
     require(not balances, f"missing {len(balances)} accounts")
-    return {"verified_transfers": len(receipts), "verified_accounts": ACCOUNTS}
+    return {"pending": pending_count, "verified_transfers": len(receipts), "verified_accounts": ACCOUNTS}
 
 
 if __name__ == "__main__":

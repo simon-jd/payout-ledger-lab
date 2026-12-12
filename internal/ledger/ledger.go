@@ -31,6 +31,28 @@ func Setup(ctx context.Context, db *pgxpool.Pool) error {
 }
 
 func Post(ctx context.Context, db *pgxpool.Pool, t Transfer) error {
-	_, err := db.Exec(ctx, "SELECT post($1,$2,$3,$4)", t.ID, t.From, t.To, t.Amount)
+	_, err := db.Exec(ctx, "SELECT post($1,$2,$3,$4,false)", t.ID, t.From, t.To, t.Amount)
+	return err
+}
+
+// Batch commits every member together, or none of them.
+func Batch(ctx context.Context, db *pgxpool.Pool, items []Transfer) error {
+	n := len(items)
+	ids, amounts := make([]int64, n), make([]int64, n)
+	sources, destinations := make([]int32, n), make([]int32, n)
+	for i, t := range items {
+		ids[i], sources[i], destinations[i], amounts[i] = t.ID, t.From, t.To, t.Amount
+	}
+	_, err := db.Exec(ctx, "SELECT post_batch($1,$2,$3,$4)", ids, sources, destinations, amounts)
+	return err
+}
+
+func PostDeferred(ctx context.Context, db *pgxpool.Pool, t Transfer) error {
+	_, err := db.Exec(ctx, "SELECT post($1,$2,$3,$4,true)", t.ID, t.From, t.To, t.Amount)
+	return err
+}
+
+func Compact(ctx context.Context, db *pgxpool.Pool) error {
+	_, err := db.Exec(ctx, "SELECT fold_credits()")
 	return err
 }

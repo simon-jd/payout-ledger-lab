@@ -16,8 +16,10 @@ CREATE TABLE entries (
     request_id bigint NOT NULL REFERENCES transfers,
     account_id integer NOT NULL REFERENCES accounts,
     delta bigint NOT NULL CHECK (delta <> 0),
+    pending boolean NOT NULL CHECK (NOT pending OR (account_id = 1 AND delta > 0)),
     PRIMARY KEY (request_id, account_id)
 );
+CREATE INDEX pending_credits ON entries (account_id) WHERE pending;
 
 CREATE TABLE outbox (
     request_id bigint PRIMARY KEY REFERENCES transfers,
@@ -26,11 +28,34 @@ CREATE TABLE outbox (
     amount bigint NOT NULL
 );
 
--- Called as a single statement in an implicit READ COMMITTED transaction.
-CREATE FUNCTION post(k bigint, src integer, dst integer, value bigint)
-RETURNS void LANGUAGE plpgsql AS $$
+CREATE VIEW balances AS
+    SELECT a.id, a.balance + coalesce(c.total, 0) AS balance
+    FROM accounts a LEFT JOIN (
+        SELECT account_id, sum(delta) AS total FROM entries WHERE pending GROUP BY account_id
+    ) c ON c.account_id = a.id;
+
+-- Serialize with other folds and debits. Concurrent credits outside the
+-- UPDATE snapshot remain pending, independent of request or commit order.
+CREATE FUNCTION fold_credits() RETURNS bigint LANGUAGE plpgsql AS $$
+DECLARE total bigint;
 BEGIN
-    PERFORM id FROM accounts WHERE id IN (src, dst) ORDER BY id FOR NO KEY UPDATE;
+    PERFORM id FROM accounts WHERE id = 1 FOR NO KEY UPDATE;
+    WITH folded AS (
+        UPDATE entries SET pending = false WHERE pending RETURNING delta
+    ) SELECT coalesce(sum(delta), 0) INTO total FROM folded;
+    IF total <> 0 THEN
+        UPDATE accounts SET balance = balance + total WHERE id = 1;
+    END IF;
+    RETURN total;
+END;
+$$;
+
+CREATE FUNCTION post(k bigint, src integer, dst integer, value bigint, append_hot boolean)
+RETURNS void LANGUAGE plpgsql AS $$
+DECLARE deferred_credit boolean := append_hot AND dst = 1;
+BEGIN
+    PERFORM id FROM accounts WHERE id IN (src, dst) AND NOT (deferred_credit AND id = 1)
+        ORDER BY id FOR NO KEY UPDATE;
 
     INSERT INTO transfers VALUES (k, src, dst, value) ON CONFLICT DO NOTHING;
     IF NOT FOUND THEN
@@ -41,9 +66,26 @@ BEGIN
         RETURN;
     END IF;
 
+    IF append_hot AND src = 1 THEN
+        PERFORM fold_credits();
+    END IF;
     UPDATE accounts SET balance = balance - value WHERE id = src;
-    UPDATE accounts SET balance = balance + value WHERE id = dst;
-    INSERT INTO entries VALUES (k, src, -value), (k, dst, value);
+    IF NOT deferred_credit THEN
+        UPDATE accounts SET balance = balance + value WHERE id = dst;
+    END IF;
+    INSERT INTO entries VALUES (k, src, -value, false), (k, dst, value, deferred_credit);
     INSERT INTO outbox VALUES (k, src, dst, value);
+END;
+$$;
+
+-- Pre-lock the union in global order before posting any member.
+CREATE FUNCTION post_batch(keys bigint[], sources integer[], destinations integer[], amounts bigint[])
+RETURNS void LANGUAGE plpgsql AS $$
+BEGIN
+    PERFORM id FROM accounts WHERE id = ANY(sources || destinations)
+        ORDER BY id FOR NO KEY UPDATE;
+    FOR i IN 1..cardinality(keys) LOOP
+        PERFORM post(keys[i], sources[i], destinations[i], amounts[i], false);
+    END LOOP;
 END;
 $$;

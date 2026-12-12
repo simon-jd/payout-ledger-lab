@@ -79,6 +79,7 @@ func (j *job) expired(elapsed time.Duration) bool {
 
 type samples struct {
 	Polls, Active, Waiting int
+	Batches, Compactions   int
 }
 
 // Sample backends, including zero-wait samples. Use an independent connection.
@@ -104,21 +105,36 @@ func (s *samples) observe(ctx context.Context, conn *pgx.Conn, stop <-chan struc
 	}
 }
 
-func run(ctx context.Context, db *pgxpool.Pool, observer *pgx.Conn, jobs []job) (samples, error) {
+func run(ctx context.Context, db *pgxpool.Pool, observer *pgx.Conn, jobs []job, mode string) (samples, error) {
 	var locks samples
 	stop := make(chan struct{})
 	observed := make(chan error, 1)
 	go func() { observed <- locks.observe(ctx, observer, stop) }()
+	maintenance := make(chan error, 1)
+	post := ledger.Post
+	if mode == "H2" {
+		post = ledger.PostDeferred
+		go func() { maintenance <- compact(ctx, db, stop, &locks.Compactions) }()
+	} else {
+		maintenance <- nil
+	}
 	q := make(chan *job, len(jobs))
 	var wg sync.WaitGroup
 	start := time.Now()
-	for range workers {
+	ordinary := workers
+	var hot chan *job
+	if mode == "H1" {
+		ordinary--
+		hot = make(chan *job, len(jobs))
+		wg.Go(func() { locks.Batches = writeHot(ctx, db, hot, start) })
+	}
+	for range ordinary {
 		wg.Go(func() {
 			for j := range q {
 				if j.expired(time.Since(start)) {
 					continue
 				}
-				err := ledger.Post(ctx, db, j.Transfer)
+				err := post(ctx, db, j.Transfer)
 				j.finish(time.Since(start), err)
 			}
 		})
@@ -126,12 +142,19 @@ func run(ctx context.Context, db *pgxpool.Pool, observer *pgx.Conn, jobs []job) 
 	for i := range jobs {
 		j := &jobs[i]
 		time.Sleep(j.due - time.Since(start))
-		q <- j
+		if hot != nil && j.To == 1 {
+			hot <- j
+		} else {
+			q <- j
+		}
 	}
 	close(q)
+	if hot != nil {
+		close(hot)
+	}
 	wg.Wait()
 	close(stop)
-	err := <-observed
+	err := errors.Join(<-observed, <-maintenance)
 	return locks, err
 }
 
@@ -147,12 +170,17 @@ func writeTrace(w *csv.Writer, phase string, jobs []job) error {
 }
 
 func main() {
-	skew := flag.Bool("skew", false, "direct one in five transfers to account 1")
+	mode := flag.String("mode", "H0", "uniform, H0, H1 or H2")
 	rate := flag.Int("rate", 4000, "offered transfers per second")
 	seconds := flag.Int("seconds", 12, "measurement seconds")
 	warm := flag.Int("warm", 2, "warmup seconds")
 	seed := flag.Uint64("seed", 1, "trace seed")
 	flag.Parse()
+	switch *mode {
+	case "uniform", "H0", "H1", "H2":
+	default:
+		log.Fatal("unknown mode")
+	}
 	if *rate <= 0 || *rate%5 != 0 || *warm < 1 || *seconds < 1 {
 		log.Fatal("positive durations and a positive rate divisible by five required")
 	}
@@ -189,9 +217,9 @@ func main() {
 		name     string
 		duration int
 	}{{"warm", *warm}, {"measure", *seconds}} {
-		jobs := trace(*rate*p.duration, *rate, first, *seed, *skew)
+		jobs := trace(*rate*p.duration, *rate, first, *seed, *mode != "uniform")
 		first += int64(len(jobs))
-		locks, err := run(ctx, db, observer, jobs)
+		locks, err := run(ctx, db, observer, jobs, *mode)
 		if err != nil {
 			log.Fatal(err)
 		}
