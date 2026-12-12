@@ -41,7 +41,9 @@ Check the exit code and corresponding stop record before using results. Exit 75 
 "$LITE" python3 -B "$E/experiment.py" audit "$DATA" "$block" --attempt "$attempt"
 ```
 
-The block contains block.json, per-arm requests.csv, locks.json, config.json, exports of accounts, balances, entries, transfers and outbox, and summary.json after audit. Raw exports stay in DATA. The compact summary retains counts, metrics and reconciliation status for each phase and arm. Use the valid attempt paths in these comparisons.
+The block contains block.json, per-arm requests.csv, locks.json, config.json, exports of accounts, balances, entries, transfers and outbox, and summary.json after audit. Raw exports stay in DATA. Each arm's summary stores the duration in `warm.seconds` and `measure.seconds` alongside the phase statistics.
+
+An arm with a `<mode>.failure.json` file retains its failure reason and any available statistics and reconciliation results, even when all exports are complete. A run or audit failure sets `failed` on the block. The audit writes the summary before exiting with an error, and the comparison rejects the block. Use the valid attempt paths in these comparisons.
 
 ```sh
 "$LITE" python3 -B "$E/compare.py" "$DATA/low-1-1/summary.json" "$DATA/low-2-1/summary.json"

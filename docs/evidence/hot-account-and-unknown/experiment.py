@@ -91,21 +91,29 @@ def unit(root, name, directory):
 def audit(directory):
     block = json.loads((directory / "block.json").read_text())
     records = []
-    failed = False
     for mode in block["order"]:
         path = directory / mode
         try:
             row = check(path)
         except Exception as exc:
-            failed = True
             print(mode, str(exc), file=sys.stderr)
             try:
                 row = summarize(path)
             except Exception:
                 row = {"mode": mode}
             row["failure"] = type(exc).__name__
+        # Teardown can fail after a complete export. Keep both outcomes.
+        marker = directory / (mode + ".failure.json")
+        if marker.exists():
+            if "failure" in row:
+                row["audit_failure"] = row["failure"]
+            try:
+                row["failure"] = json.loads(marker.read_text())["failure"]
+            except (OSError, ValueError, KeyError, TypeError):
+                row["failure"] = "unreadable failure marker"
         records.append(row)
-    save(directory / "summary.json", dict(block, records=records))
+    failed = any("failure" in row for row in records)
+    save(directory / "summary.json", dict(block, records=records, failed=failed))
     if failed:
         sys.exit("invalid block, see summary and logs")
 

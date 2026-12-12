@@ -46,7 +46,7 @@ def summarize(path):
         reader = csv.DictReader(f)
         phases = {}
         for phase in ("warm", "measure"):
-            duration = config[phase]
+            duration = config.pop(phase)
             records = []
             hot = []
             ordinary = []
@@ -57,8 +57,8 @@ def summarize(path):
                 records.append(row)
                 (hot if row["payee"] == "1" else ordinary).append(row)
             require(len(hot) == (0 if mode == "uniform" else rate * duration // 5), "incorrect skew")
-            phases[phase] = {"all": stats(records, duration), "hot": stats(hot, duration),
-                             "ordinary": stats(ordinary, duration)}
+            phases[phase] = {"seconds": duration, "all": stats(records, duration),
+                             "hot": stats(hot, duration), "ordinary": stats(ordinary, duration)}
         require(next(reader, None) is None, "extra requests")
     return dict(config, **phases, locks=locks)
 

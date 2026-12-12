@@ -30,12 +30,13 @@ def compare(blocks):
     results = {"H1": [], "H2": []}
     clean = True
     for index, block in enumerate(blocks):
+        require(not block.get("failed"), "incomplete audit")
         rows = block["records"]
         require([r["mode"] for r in rows] == (MODES if index == 0 else MODES[::-1]), "arm order")
         for row in rows:
             require("audit" in row and "failure" not in row, "incomplete audit")
             require((row["rate"], row["seed"]) == BLOCKS[block["name"]], "workload mismatch")
-            require((row["warm"], row["measure"]) == (2, 12), "phase duration")
+            require((row["warm"]["seconds"], row["measure"]["seconds"]) == (2, 12), "phase duration")
             for field in ("revision", "kernel", "db_cpus", "go_cpus", "image", "go", "postgres"):
                 require(row[field] == blocks[0]["records"][0][field], f"mismatched {field}")
             if row["warm"]["all"]["errors"] or row["measure"]["all"]["errors"]:
