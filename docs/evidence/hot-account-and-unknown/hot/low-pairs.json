@@ -1,0 +1,64 @@
+{
+  "H1": {
+    "pairs": [
+      {
+        "total_delta_per_s": 3943.0833333333335,
+        "hot_delta_per_s": 791.5,
+        "timeout_delta": -0.9857708333333334,
+        "uniform_loss_per_s": 3943.0833333333335,
+        "recovered_fraction": 1.0,
+        "ordinary_p99_delta_ms": null,
+        "meets_thresholds": true
+      },
+      {
+        "total_delta_per_s": 3967.4166666666665,
+        "hot_delta_per_s": 795.6666666666666,
+        "timeout_delta": -0.9918541666666667,
+        "uniform_loss_per_s": 3967.4166666666665,
+        "recovered_fraction": 1.0,
+        "ordinary_p99_delta_ms": null,
+        "meets_thresholds": true
+      }
+    ],
+    "means": {
+      "total_delta_per_s": 3955.25,
+      "hot_delta_per_s": 793.5833333333333,
+      "timeout_delta": -0.9888125000000001,
+      "uniform_loss_per_s": 3955.25,
+      "recovered_fraction": 1.0,
+      "ordinary_p99_delta_ms": null
+    },
+    "improved": true
+  },
+  "H2": {
+    "pairs": [
+      {
+        "total_delta_per_s": 3943.0833333333335,
+        "hot_delta_per_s": 791.5,
+        "timeout_delta": -0.9857708333333334,
+        "uniform_loss_per_s": 3943.0833333333335,
+        "recovered_fraction": 1.0,
+        "ordinary_p99_delta_ms": null,
+        "meets_thresholds": true
+      },
+      {
+        "total_delta_per_s": 3921.833333333333,
+        "hot_delta_per_s": 786.5833333333333,
+        "timeout_delta": -0.9804583333333333,
+        "uniform_loss_per_s": 3967.4166666666665,
+        "recovered_fraction": 0.9885105757314793,
+        "ordinary_p99_delta_ms": null,
+        "meets_thresholds": true
+      }
+    ],
+    "means": {
+      "total_delta_per_s": 3932.458333333333,
+      "hot_delta_per_s": 789.0416666666666,
+      "timeout_delta": -0.9831145833333333,
+      "uniform_loss_per_s": 3955.25,
+      "recovered_fraction": 0.9942552878657396,
+      "ordinary_p99_delta_ms": null
+    },
+    "improved": true
+  }
+}

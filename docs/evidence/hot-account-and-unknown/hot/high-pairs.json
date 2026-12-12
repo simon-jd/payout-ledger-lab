@@ -1,0 +1,64 @@
+{
+  "H1": {
+    "pairs": [
+      {
+        "total_delta_per_s": 336.58333333333337,
+        "hot_delta_per_s": 180.58333333333334,
+        "timeout_delta": -0.02804861111111112,
+        "uniform_loss_per_s": 158.58333333333331,
+        "recovered_fraction": 2.122438255386233,
+        "ordinary_p99_delta_ms": null,
+        "meets_thresholds": false
+      },
+      {
+        "total_delta_per_s": 3381.666666666667,
+        "hot_delta_per_s": 2393.5,
+        "timeout_delta": -0.28180555555555553,
+        "uniform_loss_per_s": 508.49999999999994,
+        "recovered_fraction": 6.650278597181253,
+        "ordinary_p99_delta_ms": null,
+        "meets_thresholds": false
+      }
+    ],
+    "means": {
+      "total_delta_per_s": 1859.1250000000002,
+      "hot_delta_per_s": 1287.0416666666667,
+      "timeout_delta": -0.15492708333333333,
+      "uniform_loss_per_s": 333.54166666666663,
+      "recovered_fraction": 4.386358426283743,
+      "ordinary_p99_delta_ms": null
+    },
+    "improved": false
+  },
+  "H2": {
+    "pairs": [
+      {
+        "total_delta_per_s": 147.91666666666666,
+        "hot_delta_per_s": 31.416666666666668,
+        "timeout_delta": -0.012326388888888817,
+        "uniform_loss_per_s": 158.58333333333331,
+        "recovered_fraction": 0.9327377824487652,
+        "ordinary_p99_delta_ms": null,
+        "meets_thresholds": false
+      },
+      {
+        "total_delta_per_s": 525.5833333333334,
+        "hot_delta_per_s": 107.08333333333333,
+        "timeout_delta": -0.04379861111111105,
+        "uniform_loss_per_s": 508.49999999999994,
+        "recovered_fraction": 1.0335955424451002,
+        "ordinary_p99_delta_ms": null,
+        "meets_thresholds": false
+      }
+    ],
+    "means": {
+      "total_delta_per_s": 336.75,
+      "hot_delta_per_s": 69.25,
+      "timeout_delta": -0.028062499999999935,
+      "uniform_loss_per_s": 333.54166666666663,
+      "recovered_fraction": 0.9831666624469326,
+      "ordinary_p99_delta_ms": null
+    },
+    "improved": false
+  }
+}
