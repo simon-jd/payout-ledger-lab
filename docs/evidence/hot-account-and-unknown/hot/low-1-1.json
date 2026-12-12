@@ -1,0 +1,399 @@
+{
+  "name": "low-1",
+  "order": [
+    "uniform",
+    "H0",
+    "H1",
+    "H2"
+  ],
+  "guard": "op-payout/ledger-low-1-1",
+  "records": [
+    {
+      "mode": "uniform",
+      "rate": 4000,
+      "seed": 101,
+      "kernel": "7.0.0-48-generic",
+      "db_cpus": "0-5,16-21",
+      "go_cpus": "6-7,22-23",
+      "postgres": "16.15",
+      "image": "sha256:f4610795587492cd4fb887c2dc3de301b813278bb6f616992061141b5f15ac36",
+      "go": "go1.26.10",
+      "revision": "108d841b8b0bda37b23cf723f93070309cf04e77",
+      "warm": {
+        "seconds": 2,
+        "all": {
+          "timeouts": 0,
+          "expired": 0,
+          "errors": 0,
+          "committed": 8000,
+          "on_time": 8000,
+          "offered": 8000,
+          "error_codes": {},
+          "on_time_per_s": 4000.0,
+          "timeout_fraction": 0.0,
+          "p99_ms": 6.909753
+        },
+        "hot": null,
+        "ordinary": {
+          "timeouts": 0,
+          "expired": 0,
+          "errors": 0,
+          "committed": 8000,
+          "on_time": 8000,
+          "offered": 8000,
+          "error_codes": {},
+          "on_time_per_s": 4000.0,
+          "timeout_fraction": 0.0,
+          "p99_ms": 6.909753
+        }
+      },
+      "measure": {
+        "seconds": 12,
+        "all": {
+          "timeouts": 0,
+          "expired": 0,
+          "errors": 0,
+          "committed": 48000,
+          "on_time": 48000,
+          "offered": 48000,
+          "error_codes": {},
+          "on_time_per_s": 4000.0,
+          "timeout_fraction": 0.0,
+          "p99_ms": 28.060549
+        },
+        "hot": null,
+        "ordinary": {
+          "timeouts": 0,
+          "expired": 0,
+          "errors": 0,
+          "committed": 48000,
+          "on_time": 48000,
+          "offered": 48000,
+          "error_codes": {},
+          "on_time_per_s": 4000.0,
+          "timeout_fraction": 0.0,
+          "p99_ms": 28.060549
+        }
+      },
+      "locks": {
+        "Polls": 1200,
+        "Active": 16202,
+        "Waiting": 32,
+        "Batches": 0,
+        "Compactions": 0
+      },
+      "audit": {
+        "pending": 0,
+        "verified_transfers": 56000,
+        "verified_accounts": 10001
+      }
+    },
+    {
+      "mode": "H0",
+      "rate": 4000,
+      "seed": 101,
+      "kernel": "7.0.0-48-generic",
+      "db_cpus": "0-5,16-21",
+      "go_cpus": "6-7,22-23",
+      "postgres": "16.15",
+      "image": "sha256:f4610795587492cd4fb887c2dc3de301b813278bb6f616992061141b5f15ac36",
+      "go": "go1.26.10",
+      "revision": "108d841b8b0bda37b23cf723f93070309cf04e77",
+      "warm": {
+        "seconds": 2,
+        "all": {
+          "timeouts": 7313,
+          "expired": 4891,
+          "errors": 0,
+          "committed": 3109,
+          "on_time": 687,
+          "offered": 8000,
+          "error_codes": {},
+          "on_time_per_s": 343.5,
+          "timeout_fraction": 0.914125,
+          "p99_ms": null
+        },
+        "hot": {
+          "timeouts": 1494,
+          "expired": 964,
+          "errors": 0,
+          "committed": 636,
+          "on_time": 106,
+          "offered": 1600,
+          "error_codes": {},
+          "on_time_per_s": 53.0,
+          "timeout_fraction": 0.93375,
+          "p99_ms": null
+        },
+        "ordinary": {
+          "timeouts": 5819,
+          "expired": 3927,
+          "errors": 0,
+          "committed": 2473,
+          "on_time": 581,
+          "offered": 6400,
+          "error_codes": {},
+          "on_time_per_s": 290.5,
+          "timeout_fraction": 0.90921875,
+          "p99_ms": null
+        }
+      },
+      "measure": {
+        "seconds": 12,
+        "all": {
+          "timeouts": 47317,
+          "expired": 31321,
+          "errors": 0,
+          "committed": 16679,
+          "on_time": 683,
+          "offered": 48000,
+          "error_codes": {},
+          "on_time_per_s": 56.916666666666664,
+          "timeout_fraction": 0.9857708333333334,
+          "p99_ms": null
+        },
+        "hot": {
+          "timeouts": 9498,
+          "expired": 6273,
+          "errors": 0,
+          "committed": 3327,
+          "on_time": 102,
+          "offered": 9600,
+          "error_codes": {},
+          "on_time_per_s": 8.5,
+          "timeout_fraction": 0.989375,
+          "p99_ms": null
+        },
+        "ordinary": {
+          "timeouts": 37819,
+          "expired": 25048,
+          "errors": 0,
+          "committed": 13352,
+          "on_time": 581,
+          "offered": 38400,
+          "error_codes": {},
+          "on_time_per_s": 48.416666666666664,
+          "timeout_fraction": 0.9848697916666667,
+          "p99_ms": null
+        }
+      },
+      "locks": {
+        "Polls": 1232,
+        "Active": 39231,
+        "Waiting": 32686,
+        "Batches": 0,
+        "Compactions": 0
+      },
+      "audit": {
+        "pending": 0,
+        "verified_transfers": 19788,
+        "verified_accounts": 10001
+      }
+    },
+    {
+      "mode": "H1",
+      "rate": 4000,
+      "seed": 101,
+      "kernel": "7.0.0-48-generic",
+      "db_cpus": "0-5,16-21",
+      "go_cpus": "6-7,22-23",
+      "postgres": "16.15",
+      "image": "sha256:f4610795587492cd4fb887c2dc3de301b813278bb6f616992061141b5f15ac36",
+      "go": "go1.26.10",
+      "revision": "108d841b8b0bda37b23cf723f93070309cf04e77",
+      "warm": {
+        "seconds": 2,
+        "all": {
+          "timeouts": 0,
+          "expired": 0,
+          "errors": 0,
+          "committed": 8000,
+          "on_time": 8000,
+          "offered": 8000,
+          "error_codes": {},
+          "on_time_per_s": 4000.0,
+          "timeout_fraction": 0.0,
+          "p99_ms": 12.152749
+        },
+        "hot": {
+          "timeouts": 0,
+          "expired": 0,
+          "errors": 0,
+          "committed": 1600,
+          "on_time": 1600,
+          "offered": 1600,
+          "error_codes": {},
+          "on_time_per_s": 800.0,
+          "timeout_fraction": 0.0,
+          "p99_ms": 12.868552
+        },
+        "ordinary": {
+          "timeouts": 0,
+          "expired": 0,
+          "errors": 0,
+          "committed": 6400,
+          "on_time": 6400,
+          "offered": 6400,
+          "error_codes": {},
+          "on_time_per_s": 3200.0,
+          "timeout_fraction": 0.0,
+          "p99_ms": 5.809815
+        }
+      },
+      "measure": {
+        "seconds": 12,
+        "all": {
+          "timeouts": 0,
+          "expired": 0,
+          "errors": 0,
+          "committed": 48000,
+          "on_time": 48000,
+          "offered": 48000,
+          "error_codes": {},
+          "on_time_per_s": 4000.0,
+          "timeout_fraction": 0.0,
+          "p99_ms": 19.893298
+        },
+        "hot": {
+          "timeouts": 0,
+          "expired": 0,
+          "errors": 0,
+          "committed": 9600,
+          "on_time": 9600,
+          "offered": 9600,
+          "error_codes": {},
+          "on_time_per_s": 800.0,
+          "timeout_fraction": 0.0,
+          "p99_ms": 24.446034
+        },
+        "ordinary": {
+          "timeouts": 0,
+          "expired": 0,
+          "errors": 0,
+          "committed": 38400,
+          "on_time": 38400,
+          "offered": 38400,
+          "error_codes": {},
+          "on_time_per_s": 3200.0,
+          "timeout_fraction": 0.0,
+          "p99_ms": 18.648935
+        }
+      },
+      "locks": {
+        "Polls": 1200,
+        "Active": 13977,
+        "Waiting": 24,
+        "Batches": 1689,
+        "Compactions": 0
+      },
+      "audit": {
+        "pending": 0,
+        "verified_transfers": 56000,
+        "verified_accounts": 10001
+      }
+    },
+    {
+      "mode": "H2",
+      "rate": 4000,
+      "seed": 101,
+      "kernel": "7.0.0-48-generic",
+      "db_cpus": "0-5,16-21",
+      "go_cpus": "6-7,22-23",
+      "postgres": "16.15",
+      "image": "sha256:f4610795587492cd4fb887c2dc3de301b813278bb6f616992061141b5f15ac36",
+      "go": "go1.26.10",
+      "revision": "108d841b8b0bda37b23cf723f93070309cf04e77",
+      "warm": {
+        "seconds": 2,
+        "all": {
+          "timeouts": 0,
+          "expired": 0,
+          "errors": 0,
+          "committed": 8000,
+          "on_time": 8000,
+          "offered": 8000,
+          "error_codes": {},
+          "on_time_per_s": 4000.0,
+          "timeout_fraction": 0.0,
+          "p99_ms": 5.943256
+        },
+        "hot": {
+          "timeouts": 0,
+          "expired": 0,
+          "errors": 0,
+          "committed": 1600,
+          "on_time": 1600,
+          "offered": 1600,
+          "error_codes": {},
+          "on_time_per_s": 800.0,
+          "timeout_fraction": 0.0,
+          "p99_ms": 5.718497
+        },
+        "ordinary": {
+          "timeouts": 0,
+          "expired": 0,
+          "errors": 0,
+          "committed": 6400,
+          "on_time": 6400,
+          "offered": 6400,
+          "error_codes": {},
+          "on_time_per_s": 3200.0,
+          "timeout_fraction": 0.0,
+          "p99_ms": 5.962986
+        }
+      },
+      "measure": {
+        "seconds": 12,
+        "all": {
+          "timeouts": 0,
+          "expired": 0,
+          "errors": 0,
+          "committed": 48000,
+          "on_time": 48000,
+          "offered": 48000,
+          "error_codes": {},
+          "on_time_per_s": 4000.0,
+          "timeout_fraction": 0.0,
+          "p99_ms": 13.361401
+        },
+        "hot": {
+          "timeouts": 0,
+          "expired": 0,
+          "errors": 0,
+          "committed": 9600,
+          "on_time": 9600,
+          "offered": 9600,
+          "error_codes": {},
+          "on_time_per_s": 800.0,
+          "timeout_fraction": 0.0,
+          "p99_ms": 13.458932
+        },
+        "ordinary": {
+          "timeouts": 0,
+          "expired": 0,
+          "errors": 0,
+          "committed": 38400,
+          "on_time": 38400,
+          "offered": 38400,
+          "error_codes": {},
+          "on_time_per_s": 3200.0,
+          "timeout_fraction": 0.0,
+          "p99_ms": 13.254542
+        }
+      },
+      "locks": {
+        "Polls": 1200,
+        "Active": 16108,
+        "Waiting": 29,
+        "Batches": 0,
+        "Compactions": 48
+      },
+      "audit": {
+        "pending": 3,
+        "verified_transfers": 56000,
+        "verified_accounts": 10001
+      }
+    }
+  ],
+  "failed": false
+}
