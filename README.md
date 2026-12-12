@@ -8,6 +8,10 @@ Two local experiments examine a skewed transfer workload and ambiguous payout re
 
 See the [workloads and decision rules](docs/evidence/hot-account-and-unknown/rules.md) and [reproduction instructions](docs/evidence/hot-account-and-unknown/README.md).
 
+## Findings
+
+Read the [one-page conclusions](docs/evidence/hot-account-and-unknown/conclusions.md). The hot-account comparison is pending measurement. In the [five simulated payout scenarios](docs/evidence/hot-account-and-unknown/README.md#recorded-unknown-run), 368 of 500 UNKNOWN cases closed automatically and 132 went to review. All 132 had settled. The resolver issued no second submission. The fixed scenario mix limits how far the result generalizes.
+
 ## Unit tests
 
 Use Go 1.26.10 and Python 3.10 or later. The PostgreSQL integration test skips when a disposable database is unavailable. Use the test command in the reproduction instructions to include it.

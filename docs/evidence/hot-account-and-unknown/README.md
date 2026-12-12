@@ -50,6 +50,13 @@ An arm with a `<mode>.failure.json` file retains its failure reason and any avai
 "$LITE" python3 -B "$E/compare.py" "$DATA/high-1-1/summary.json" "$DATA/high-2-1/summary.json"
 ```
 
+Render the transfer table and paired differences after both comparisons pass validation. Supply the audited summary files in block order, selecting only the valid window for each block.
+
+```sh
+"$LITE" python3 -B "$E/table.py" "$DATA/low-1-1/summary.json" "$DATA/low-2-1/summary.json" \
+    "$DATA/high-1-1/summary.json" "$DATA/high-2-1/summary.json"
+```
+
 ## UNKNOWN simulation
 
 Use fresh filenames. Elapsed time is simulated. Each output row includes the lookup trace and the independent provider settlement count. The manual queue omits provider ground truth.

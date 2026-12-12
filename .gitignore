@@ -1,0 +1,16 @@
+# Local binaries and run directories
+/load
+/resolve
+/bin/
+/data/
+/output/
+/results/
+/low-[12]-*/
+/high-[12]-*/
+/pg-*/
+/requests.csv
+/intents.csv
+/manual.csv
+/outcomes.json
+__pycache__/
+*.py[cod]
