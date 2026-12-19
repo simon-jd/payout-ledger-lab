@@ -138,6 +138,10 @@ func run(ctx context.Context, db *pgxpool.Pool, observer *pgx.Conn, jobs []job, 
 	}
 	for range ordinary {
 		wg.Go(func() {
+			if mode == "H1" {
+				writeOrdinary(ctx, db, q, start)
+				return
+			}
 			for j := range q {
 				if j.expired(time.Since(start)) {
 					continue

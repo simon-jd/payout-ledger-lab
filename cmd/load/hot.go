@@ -65,3 +65,52 @@ func compact(ctx context.Context, db *pgxpool.Pool, stop <-chan struct{}, count 
 		}
 	}
 }
+
+// Drain only requests already queued. When demand is low a singleton
+// follows the original transaction path with no collection delay.
+func writeOrdinary(ctx context.Context, db *pgxpool.Pool, q <-chan *job, start time.Time) {
+	var pending [ledger.GroupLimit]*job
+	var batch [ledger.GroupLimit]ledger.Transfer
+	for first := range q {
+		pending[0] = first
+		n := 1
+	collect:
+		for n < len(pending) {
+			select {
+			case j, ok := <-q:
+				if !ok {
+					break collect
+				}
+				pending[n] = j
+				n++
+			default:
+				break collect
+			}
+		}
+		now := time.Since(start)
+		count := 0
+		for _, j := range pending[:n] {
+			if !j.expired(now) {
+				pending[count] = j
+				batch[count] = j.Transfer
+				count++
+			}
+		}
+		switch count {
+		case 0:
+			continue
+		case 1:
+			err := ledger.Post(ctx, db, batch[0])
+			pending[0].finish(time.Since(start), err)
+		default:
+			codes, err := ledger.PostGroup(ctx, db, batch[:count])
+			done := time.Since(start)
+			for i, j := range pending[:count] {
+				j.finish(done, err)
+				if err == nil && codes[i] != "" {
+					j.result, j.code = "error", codes[i]
+				}
+			}
+		}
+	}
+}

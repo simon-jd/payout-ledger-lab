@@ -89,3 +89,25 @@ BEGIN
     END LOOP;
 END;
 $$;
+
+-- The caller has already admitted the transfers. A shared commit is allowed
+-- only once each member's business result is known. A database error other
+-- than a business rejection rolls back the whole group.
+CREATE FUNCTION post_group(keys bigint[], sources integer[], destinations integer[], amounts bigint[])
+RETURNS text[] LANGUAGE plpgsql AS $$
+DECLARE
+    codes text[] := array_fill(''::text, ARRAY[cardinality(keys)]);
+BEGIN
+    PERFORM id FROM accounts WHERE id = ANY(sources || destinations)
+        ORDER BY id FOR NO KEY UPDATE;
+    FOR i IN 1..cardinality(keys) LOOP
+        BEGIN
+            PERFORM post(keys[i], sources[i], destinations[i], amounts[i], false);
+        EXCEPTION
+            WHEN check_violation OR foreign_key_violation OR numeric_value_out_of_range OR raise_exception THEN
+                codes[i] := SQLSTATE;
+        END;
+    END LOOP;
+    RETURN codes;
+END;
+$$;
