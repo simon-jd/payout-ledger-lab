@@ -29,8 +29,8 @@ const (
 
 type job struct {
 	ledger.Transfer
-	due, done    time.Duration
-	result, code string
+	due, done, start time.Duration
+	result, code     string
 }
 
 func trace(count, rate int, first int64, seed uint64, skew bool) []job {
@@ -70,6 +70,7 @@ func (j *job) finish(done time.Duration, err error) {
 }
 
 func (j *job) expired(elapsed time.Duration) bool {
+	j.start = elapsed
 	if elapsed-j.due < budget {
 		return false
 	}
@@ -80,6 +81,7 @@ func (j *job) expired(elapsed time.Duration) bool {
 type samples struct {
 	Polls, Active, Waiting int
 	Batches, Compactions   int
+	Wait                   map[string]int
 }
 
 // Sample backends, including zero-wait samples. Use an independent connection.
@@ -92,11 +94,17 @@ func (s *samples) observe(ctx context.Context, conn *pgx.Conn, stop <-chan struc
 			return nil
 		case <-ticker.C:
 			var active, waiting int
-			err := conn.QueryRow(ctx, `SELECT count(*), count(*) FILTER (WHERE wait_event_type='Lock')
+			var buckets map[string]int
+			err := conn.QueryRow(ctx, `SELECT coalesce(sum(n),0)::int, coalesce(sum(n) FILTER (WHERE wait_event_type='Lock'),0)::int,
+                coalesce(jsonb_object_agg(bucket,n),'{}') FROM (SELECT wait_event_type,
+                coalesce(wait_event_type||':'||wait_event, 'running') bucket, count(*) n
                 FROM pg_stat_activity WHERE datname=current_database() AND pid<>pg_backend_pid()
-                AND backend_type='client backend' AND state='active'`).Scan(&active, &waiting)
+                AND backend_type='client backend' AND state='active' GROUP BY 1,2) sample`).Scan(&active, &waiting, &buckets)
 			if err != nil {
 				return err
+			}
+			for key, n := range buckets {
+				s.Wait[key] += n
 			}
 			s.Polls++
 			s.Active += active
@@ -106,7 +114,7 @@ func (s *samples) observe(ctx context.Context, conn *pgx.Conn, stop <-chan struc
 }
 
 func run(ctx context.Context, db *pgxpool.Pool, observer *pgx.Conn, jobs []job, mode string) (samples, error) {
-	var locks samples
+	locks := samples{Wait: make(map[string]int)}
 	stop := make(chan struct{})
 	observed := make(chan error, 1)
 	go func() { observed <- locks.observe(ctx, observer, stop) }()
@@ -161,7 +169,7 @@ func run(ctx context.Context, db *pgxpool.Pool, observer *pgx.Conn, jobs []job, 
 func writeTrace(w *csv.Writer, phase string, jobs []job) error {
 	for _, j := range jobs {
 		if err := w.Write([]string{phase, strconv.FormatInt(j.ID, 10), fmt.Sprint(j.From), fmt.Sprint(j.To),
-			fmt.Sprint(j.Amount), fmt.Sprint(j.due.Nanoseconds()), fmt.Sprint(j.done.Nanoseconds()), j.result, j.code}); err != nil {
+			fmt.Sprint(j.Amount), fmt.Sprint(j.due.Nanoseconds()), fmt.Sprint(j.done.Nanoseconds()), j.result, j.code, strconv.FormatInt(j.start.Nanoseconds(), 10)}); err != nil {
 			return err
 		}
 	}
@@ -209,7 +217,7 @@ func main() {
 		log.Fatal(err)
 	}
 	w := csv.NewWriter(out)
-	if err := w.Write([]string{"phase", "id", "payer", "payee", "amount", "due_ns", "done_ns", "result", "code"}); err != nil {
+	if err := w.Write([]string{"phase", "id", "payer", "payee", "amount", "due_ns", "done_ns", "result", "code", "start_ns"}); err != nil {
 		log.Fatal(err)
 	}
 	first := int64(1)
