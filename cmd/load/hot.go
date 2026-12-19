@@ -69,8 +69,10 @@ func compact(ctx context.Context, db *pgxpool.Pool, stop <-chan struct{}, count 
 // Drain only requests already queued. When demand is low a singleton
 // follows the original transaction path with no collection delay.
 func writeOrdinary(ctx context.Context, db *pgxpool.Pool, q <-chan *job, start time.Time) {
-	var pending [ledger.GroupLimit]*job
-	var batch [ledger.GroupLimit]ledger.Transfer
+	// A wide union of independently locked accounts creates lock convoys.
+	const ordinaryLimit = 4
+	var pending [ordinaryLimit]*job
+	var batch [ordinaryLimit]ledger.Transfer
 	for first := range q {
 		pending[0] = first
 		n := 1
