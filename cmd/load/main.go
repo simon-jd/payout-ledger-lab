@@ -131,15 +131,18 @@ func run(ctx context.Context, db *pgxpool.Pool, observer *pgx.Conn, jobs []job, 
 	start := time.Now()
 	ordinary := workers
 	var hot chan *job
+	var groups chan group
 	if mode == "H1" {
 		ordinary--
+		groups = make(chan group, len(jobs))
+		wg.Go(func() { collectOrdinary(q, groups) })
 		hot = make(chan *job, len(jobs))
 		wg.Go(func() { locks.Batches = writeHot(ctx, db, hot, start) })
 	}
 	for range ordinary {
 		wg.Go(func() {
 			if mode == "H1" {
-				writeOrdinary(ctx, db, q, start)
+				writeOrdinary(ctx, db, groups, start)
 				return
 			}
 			for j := range q {
