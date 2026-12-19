@@ -1,0 +1,608 @@
+[
+  {
+    "mode": "H1",
+    "rate": 12000,
+    "seed": 201,
+    "durability": "on|on|on|5s",
+    "postgres": "16.15",
+    "kernel": "7.0.0-48-generic",
+    "cpu": "13th Gen Intel(R) Core(TM) i9-13900K",
+    "db_cpus": "0-5,16-21",
+    "go_cpus": "6-7,22-23",
+    "image": "sha256:f4610795587492cd4fb887c2dc3de301b813278bb6f616992061141b5f15ac36",
+    "go": "go1.27.3",
+    "revision": "0f81f9feac35674e2daf2bd7e5ee2a69010032de",
+    "warm": {
+      "seconds": 2,
+      "all": {
+        "timeouts": 12279,
+        "expired": 3406,
+        "errors": 0,
+        "committed": 20594,
+        "on_time": 11721,
+        "offered": 24000,
+        "error_codes": {},
+        "on_time_per_s": 5860.5,
+        "timeout_fraction": 0.511625,
+        "p99_ms": null
+      },
+      "hot": {
+        "timeouts": 1135,
+        "expired": 454,
+        "errors": 0,
+        "committed": 4346,
+        "on_time": 3665,
+        "offered": 4800,
+        "error_codes": {},
+        "on_time_per_s": 1832.5,
+        "timeout_fraction": 0.23645833333333333,
+        "p99_ms": null
+      },
+      "ordinary": {
+        "timeouts": 11144,
+        "expired": 2952,
+        "errors": 0,
+        "committed": 16248,
+        "on_time": 8056,
+        "offered": 19200,
+        "error_codes": {},
+        "on_time_per_s": 4028.0,
+        "timeout_fraction": 0.5804166666666667,
+        "p99_ms": null
+      }
+    },
+    "measure": {
+      "seconds": 12,
+      "all": {
+        "timeouts": 125248,
+        "expired": 34292,
+        "errors": 0,
+        "committed": 109708,
+        "on_time": 18752,
+        "offered": 144000,
+        "error_codes": {},
+        "on_time_per_s": 1562.6666666666667,
+        "timeout_fraction": 0.8697777777777778,
+        "p99_ms": null
+      },
+      "hot": {
+        "timeouts": 20032,
+        "expired": 7479,
+        "errors": 0,
+        "committed": 21321,
+        "on_time": 8768,
+        "offered": 28800,
+        "error_codes": {},
+        "on_time_per_s": 730.6666666666666,
+        "timeout_fraction": 0.6955555555555556,
+        "p99_ms": null
+      },
+      "ordinary": {
+        "timeouts": 105216,
+        "expired": 26813,
+        "errors": 0,
+        "committed": 88387,
+        "on_time": 9984,
+        "offered": 115200,
+        "error_codes": {},
+        "on_time_per_s": 832.0,
+        "timeout_fraction": 0.9133333333333333,
+        "p99_ms": null
+      }
+    },
+    "locks": {
+      "Polls": 1225,
+      "Active": 37000,
+      "Waiting": 345,
+      "Batches": 1628,
+      "Compactions": 0,
+      "Wait": {
+        "Client:ClientRead": 292,
+        "IO:DataFileExtend": 7,
+        "IO:WALInitSync": 7,
+        "IO:WALInitWrite": 5,
+        "IO:WALSync": 1188,
+        "IO:WALWrite": 10,
+        "LWLock:BufferContent": 267,
+        "LWLock:LockManager": 9,
+        "LWLock:WALWrite": 28826,
+        "LWLock:XidGen": 2,
+        "Lock:extend": 16,
+        "Lock:transactionid": 329,
+        "Timeout:SpinDelay": 3,
+        "running": 6039
+      }
+    },
+    "audit": {
+      "pending": 0,
+      "verified_transfers": 130302,
+      "verified_accounts": 10001
+    },
+    "trace_sha256": "c6e657e9888c0e46e0a755148f4198467ebd55fe4c9d0f0de919d66e0fe36be7",
+    "latency_ms": [
+      253.358597,
+      null,
+      null,
+      null
+    ],
+    "response_ms": [
+      252.623696,
+      256.940951,
+      266.953853,
+      284.932308
+    ],
+    "queue_ms": [
+      249.28179,
+      252.148246,
+      262.315524,
+      281.266575
+    ],
+    "service_ms": [
+      3.641856,
+      8.193989,
+      13.382491,
+      33.005698
+    ],
+    "queue_pct": 98.44193578558308
+  },
+  {
+    "mode": "H1",
+    "rate": 12000,
+    "seed": 201,
+    "durability": "on|on|on|5s",
+    "postgres": "16.15",
+    "kernel": "7.0.0-48-generic",
+    "cpu": "13th Gen Intel(R) Core(TM) i9-13900K",
+    "db_cpus": "0-5,16-21",
+    "go_cpus": "6-7,22-23",
+    "image": "sha256:f4610795587492cd4fb887c2dc3de301b813278bb6f616992061141b5f15ac36",
+    "go": "go1.27.3",
+    "revision": "c65389aecf3d3bb50234bef12ade208086c1005d",
+    "warm": {
+      "seconds": 2,
+      "all": {
+        "timeouts": 0,
+        "expired": 0,
+        "errors": 0,
+        "committed": 24000,
+        "on_time": 24000,
+        "offered": 24000,
+        "error_codes": {},
+        "on_time_per_s": 12000.0,
+        "timeout_fraction": 0.0,
+        "p99_ms": 49.073918
+      },
+      "hot": {
+        "timeouts": 0,
+        "expired": 0,
+        "errors": 0,
+        "committed": 4800,
+        "on_time": 4800,
+        "offered": 4800,
+        "error_codes": {},
+        "on_time_per_s": 2400.0,
+        "timeout_fraction": 0.0,
+        "p99_ms": 53.312844
+      },
+      "ordinary": {
+        "timeouts": 0,
+        "expired": 0,
+        "errors": 0,
+        "committed": 19200,
+        "on_time": 19200,
+        "offered": 19200,
+        "error_codes": {},
+        "on_time_per_s": 9600.0,
+        "timeout_fraction": 0.0,
+        "p99_ms": 21.776022
+      }
+    },
+    "measure": {
+      "seconds": 12,
+      "all": {
+        "timeouts": 28344,
+        "expired": 13965,
+        "errors": 0,
+        "committed": 130035,
+        "on_time": 115656,
+        "offered": 144000,
+        "error_codes": {},
+        "on_time_per_s": 9638.0,
+        "timeout_fraction": 0.19683333333333333,
+        "p99_ms": null
+      },
+      "hot": {
+        "timeouts": 15133,
+        "expired": 8163,
+        "errors": 0,
+        "committed": 20637,
+        "on_time": 13667,
+        "offered": 28800,
+        "error_codes": {},
+        "on_time_per_s": 1138.9166666666667,
+        "timeout_fraction": 0.5254513888888889,
+        "p99_ms": null
+      },
+      "ordinary": {
+        "timeouts": 13211,
+        "expired": 5802,
+        "errors": 0,
+        "committed": 109398,
+        "on_time": 101989,
+        "offered": 115200,
+        "error_codes": {},
+        "on_time_per_s": 8499.083333333334,
+        "timeout_fraction": 0.11467881944444444,
+        "p99_ms": null
+      }
+    },
+    "locks": {
+      "Polls": 1222,
+      "Active": 33455,
+      "Waiting": 6174,
+      "Batches": 1447,
+      "Compactions": 0,
+      "Wait": {
+        "Client:ClientRead": 176,
+        "IO:DataFileExtend": 17,
+        "IO:WALInitSync": 9,
+        "IO:WALInitWrite": 1,
+        "IO:WALSync": 1095,
+        "IO:WALWrite": 18,
+        "LWLock:BufferContent": 226,
+        "LWLock:LockManager": 63,
+        "LWLock:MultiXactGen": 3,
+        "LWLock:MultiXactMemberSLRU": 6,
+        "LWLock:MultiXactOffsetSLRU": 11,
+        "LWLock:SubtransSLRU": 1,
+        "LWLock:WALInsert": 17,
+        "LWLock:WALWrite": 18557,
+        "LWLock:XidGen": 9,
+        "Lock:extend": 1,
+        "Lock:transactionid": 5946,
+        "Lock:tuple": 227,
+        "Timeout:SpinDelay": 3,
+        "running": 7069
+      }
+    },
+    "audit": {
+      "pending": 0,
+      "verified_transfers": 154035,
+      "verified_accounts": 10001
+    },
+    "trace_sha256": "c6e657e9888c0e46e0a755148f4198467ebd55fe4c9d0f0de919d66e0fe36be7",
+    "latency_ms": [
+      6.168599,
+      null,
+      null,
+      null
+    ],
+    "response_ms": [
+      6.168599,
+      283.816305,
+      419.64395,
+      586.187407
+    ],
+    "queue_ms": [
+      0.816968,
+      253.710247,
+      308.530458,
+      569.229286
+    ],
+    "service_ms": [
+      4.213183,
+      60.787542,
+      177.399027,
+      328.823603
+    ],
+    "queue_pct": 84.79321812153982
+  },
+  {
+    "mode": "H1",
+    "rate": 12000,
+    "seed": 201,
+    "durability": "on|on|on|5s",
+    "postgres": "16.15",
+    "kernel": "7.0.0-48-generic",
+    "cpu": "13th Gen Intel(R) Core(TM) i9-13900K",
+    "db_cpus": "0-5,16-21",
+    "go_cpus": "6-7,22-23",
+    "image": "sha256:f4610795587492cd4fb887c2dc3de301b813278bb6f616992061141b5f15ac36",
+    "go": "go1.27.3",
+    "revision": "05f772bb775c3b5cfe1f04d98dbaf40a24d1ae82",
+    "warm": {
+      "seconds": 2,
+      "all": {
+        "timeouts": 5918,
+        "expired": 2733,
+        "errors": 0,
+        "committed": 21267,
+        "on_time": 18082,
+        "offered": 24000,
+        "error_codes": {},
+        "on_time_per_s": 9041.0,
+        "timeout_fraction": 0.24658333333333332,
+        "p99_ms": null
+      },
+      "hot": {
+        "timeouts": 2214,
+        "expired": 1665,
+        "errors": 0,
+        "committed": 3135,
+        "on_time": 2586,
+        "offered": 4800,
+        "error_codes": {},
+        "on_time_per_s": 1293.0,
+        "timeout_fraction": 0.46125,
+        "p99_ms": null
+      },
+      "ordinary": {
+        "timeouts": 3704,
+        "expired": 1068,
+        "errors": 0,
+        "committed": 18132,
+        "on_time": 15496,
+        "offered": 19200,
+        "error_codes": {},
+        "on_time_per_s": 7748.0,
+        "timeout_fraction": 0.19291666666666665,
+        "p99_ms": null
+      }
+    },
+    "measure": {
+      "seconds": 12,
+      "all": {
+        "timeouts": 23049,
+        "expired": 9290,
+        "errors": 0,
+        "committed": 134710,
+        "on_time": 120951,
+        "offered": 144000,
+        "error_codes": {},
+        "on_time_per_s": 10079.25,
+        "timeout_fraction": 0.1600625,
+        "p99_ms": null
+      },
+      "hot": {
+        "timeouts": 12624,
+        "expired": 6360,
+        "errors": 0,
+        "committed": 22440,
+        "on_time": 16176,
+        "offered": 28800,
+        "error_codes": {},
+        "on_time_per_s": 1348.0,
+        "timeout_fraction": 0.43833333333333335,
+        "p99_ms": null
+      },
+      "ordinary": {
+        "timeouts": 10425,
+        "expired": 2930,
+        "errors": 0,
+        "committed": 112270,
+        "on_time": 104775,
+        "offered": 115200,
+        "error_codes": {},
+        "on_time_per_s": 8731.25,
+        "timeout_fraction": 0.09049479166666667,
+        "p99_ms": null
+      }
+    },
+    "locks": {
+      "Polls": 1219,
+      "Active": 33817,
+      "Waiting": 1318,
+      "Batches": 1540,
+      "Compactions": 0,
+      "Wait": {
+        "Client:ClientRead": 153,
+        "IO:DataFileExtend": 10,
+        "IO:SLRURead": 2,
+        "IO:SLRUWrite": 1,
+        "IO:WALInitSync": 12,
+        "IO:WALInitWrite": 4,
+        "IO:WALSync": 1151,
+        "IO:WALWrite": 11,
+        "IPC:ProcArrayGroupUpdate": 10,
+        "LWLock:BufferContent": 694,
+        "LWLock:LockManager": 36,
+        "LWLock:MultiXactOffsetSLRU": 2,
+        "LWLock:ProcArray": 2,
+        "LWLock:SubtransSLRU": 1,
+        "LWLock:WALInsert": 39,
+        "LWLock:WALWrite": 22305,
+        "LWLock:XidGen": 7,
+        "Lock:extend": 24,
+        "Lock:transactionid": 1276,
+        "Lock:tuple": 18,
+        "running": 8059
+      }
+    },
+    "audit": {
+      "pending": 0,
+      "verified_transfers": 155977,
+      "verified_accounts": 10001
+    },
+    "trace_sha256": "c6e657e9888c0e46e0a755148f4198467ebd55fe4c9d0f0de919d66e0fe36be7",
+    "latency_ms": [
+      5.24866,
+      null,
+      null,
+      null
+    ],
+    "response_ms": [
+      5.24866,
+      261.827732,
+      279.977855,
+      307.923782
+    ],
+    "queue_ms": [
+      0.844631,
+      250.85629,
+      268.940068,
+      300.243061
+    ],
+    "service_ms": [
+      4.093416,
+      18.7976,
+      35.710296,
+      55.480508
+    ],
+    "queue_pct": 92.19993219748804
+  },
+  {
+    "mode": "H1",
+    "rate": 12000,
+    "seed": 201,
+    "durability": "on|on|on|5s",
+    "postgres": "16.15",
+    "kernel": "7.0.0-48-generic",
+    "cpu": "13th Gen Intel(R) Core(TM) i9-13900K",
+    "db_cpus": "0-5,16-21",
+    "go_cpus": "6-7,22-23",
+    "image": "sha256:f4610795587492cd4fb887c2dc3de301b813278bb6f616992061141b5f15ac36",
+    "go": "go1.27.3",
+    "revision": "607906a9c8866ea7b52705bf0398f837feb399aa",
+    "warm": {
+      "seconds": 2,
+      "all": {
+        "timeouts": 2855,
+        "expired": 1573,
+        "errors": 0,
+        "committed": 22427,
+        "on_time": 21145,
+        "offered": 24000,
+        "error_codes": {},
+        "on_time_per_s": 10572.5,
+        "timeout_fraction": 0.11895833333333333,
+        "p99_ms": null
+      },
+      "hot": {
+        "timeouts": 2855,
+        "expired": 1573,
+        "errors": 0,
+        "committed": 3227,
+        "on_time": 1945,
+        "offered": 4800,
+        "error_codes": {},
+        "on_time_per_s": 972.5,
+        "timeout_fraction": 0.5947916666666667,
+        "p99_ms": null
+      },
+      "ordinary": {
+        "timeouts": 0,
+        "expired": 0,
+        "errors": 0,
+        "committed": 19200,
+        "on_time": 19200,
+        "offered": 19200,
+        "error_codes": {},
+        "on_time_per_s": 9600.0,
+        "timeout_fraction": 0.0,
+        "p99_ms": 43.038714
+      }
+    },
+    "measure": {
+      "seconds": 12,
+      "all": {
+        "timeouts": 42246,
+        "expired": 26267,
+        "errors": 0,
+        "committed": 117733,
+        "on_time": 101754,
+        "offered": 144000,
+        "error_codes": {},
+        "on_time_per_s": 8479.5,
+        "timeout_fraction": 0.293375,
+        "p99_ms": null
+      },
+      "hot": {
+        "timeouts": 27133,
+        "expired": 17729,
+        "errors": 0,
+        "committed": 11071,
+        "on_time": 1667,
+        "offered": 28800,
+        "error_codes": {},
+        "on_time_per_s": 138.91666666666666,
+        "timeout_fraction": 0.9421180555555555,
+        "p99_ms": null
+      },
+      "ordinary": {
+        "timeouts": 15113,
+        "expired": 8538,
+        "errors": 0,
+        "committed": 106662,
+        "on_time": 100087,
+        "offered": 115200,
+        "error_codes": {},
+        "on_time_per_s": 8340.583333333334,
+        "timeout_fraction": 0.1311892361111111,
+        "p99_ms": null
+      }
+    },
+    "locks": {
+      "Polls": 1227,
+      "Active": 29030,
+      "Waiting": 1813,
+      "Batches": 1273,
+      "Compactions": 0,
+      "Wait": {
+        "Client:ClientRead": 72,
+        "IO:DataFileExtend": 2,
+        "IO:SLRURead": 13,
+        "IO:SLRUWrite": 3,
+        "IO:WALInitSync": 15,
+        "IO:WALInitWrite": 6,
+        "IO:WALSync": 1164,
+        "IO:WALWrite": 13,
+        "IPC:ProcArrayGroupUpdate": 8,
+        "IPC:XactGroupUpdate": 4,
+        "LWLock:BufferContent": 559,
+        "LWLock:LockManager": 88,
+        "LWLock:MultiXactGen": 15,
+        "LWLock:MultiXactMemberBuffer": 3,
+        "LWLock:MultiXactOffsetBuffer": 2,
+        "LWLock:ProcArray": 1,
+        "LWLock:WALInsert": 46,
+        "LWLock:WALWrite": 19279,
+        "LWLock:XidGen": 15,
+        "Lock:transactionid": 1801,
+        "Lock:tuple": 12,
+        "Timeout:SpinDelay": 38,
+        "running": 5871
+      }
+    },
+    "audit": {
+      "pending": 0,
+      "verified_transfers": 140160,
+      "verified_accounts": 10001
+    },
+    "trace_sha256": "c6e657e9888c0e46e0a755148f4198467ebd55fe4c9d0f0de919d66e0fe36be7",
+    "latency_ms": [
+      27.832915,
+      null,
+      null,
+      null
+    ],
+    "response_ms": [
+      27.832915,
+      271.200398,
+      297.325275,
+      337.097988
+    ],
+    "queue_ms": [
+      15.916313,
+      259.2418,
+      284.467342,
+      323.328846
+    ],
+    "service_ms": [
+      6.231749,
+      23.806626,
+      49.024978,
+      81.70309
+    ],
+    "queue_pct": 92.67991215342727
+  }
+]

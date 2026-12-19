@@ -1,5 +1,7 @@
 # Payout ledger lab
 
+[Durable commit comparison](PERF_REPORT.md) covers the current H1 ordinary writers. The earlier experiments below used single commits outside the hot FIFO. Their results and acceptance rules remain attached to their original implementations.
+
 Two local experiments examine a skewed transfer workload and ambiguous payout replies. The ledger uses Go and PostgreSQL 16. The payout provider runs entirely in memory on a virtual clock.
 
 * [Transfer path](internal/ledger/schema.sql) — lock accounts in ID order and commit the request key, two signed entries, balances and an outbox event atomically. Compare row locks, a single hot writer and deferred credit aggregation.
