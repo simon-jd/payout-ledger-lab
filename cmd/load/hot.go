@@ -66,47 +66,32 @@ func compact(ctx context.Context, db *pgxpool.Pool, stop <-chan struct{}, count 
 	}
 }
 
-// Collect before distributing to workers. Sending single jobs straight to
-// idle consumers prevents grouping until a substantial WAL queue has formed.
-// Flush a partial group after 500 µs, including singles in the deadline.
-const ordinaryLimit = 4
-
-type group struct {
-	jobs [ordinaryLimit]*job
-	size int
-}
-
-func collectOrdinary(queue <-chan *job, groups chan<- group) {
-	defer close(groups)
-	for first := range queue {
-		current := group{size: 1}
-		current.jobs[0] = first
-		timer := time.NewTimer(500 * time.Microsecond)
+// Drain only requests already queued. When demand is low a singleton
+// follows the original transaction path with no collection delay.
+func writeOrdinary(ctx context.Context, db *pgxpool.Pool, q <-chan *job, start time.Time) {
+	// A wide union of independently locked accounts creates lock convoys.
+	const ordinaryLimit = 4
+	var pending [ordinaryLimit]*job
+	var batch [ordinaryLimit]ledger.Transfer
+	for first := range q {
+		pending[0] = first
+		n := 1
 	collect:
-		for current.size < ordinaryLimit {
+		for n < len(pending) {
 			select {
-			case next, ok := <-queue:
+			case j, ok := <-q:
 				if !ok {
 					break collect
 				}
-				current.jobs[current.size] = next
-				current.size++
-			case <-timer.C:
+				pending[n] = j
+				n++
+			default:
 				break collect
 			}
 		}
-		timer.Stop()
-		groups <- current
-	}
-}
-
-func writeOrdinary(ctx context.Context, db *pgxpool.Pool, groups <-chan group, start time.Time) {
-	var batch [ordinaryLimit]ledger.Transfer
-	for g := range groups {
-		pending := g.jobs[:g.size]
 		now := time.Since(start)
 		count := 0
-		for _, j := range pending {
+		for _, j := range pending[:n] {
 			if !j.expired(now) {
 				pending[count] = j
 				batch[count] = j.Transfer
